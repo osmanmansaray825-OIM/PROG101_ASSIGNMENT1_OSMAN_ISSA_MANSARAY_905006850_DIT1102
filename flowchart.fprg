@@ -1,0 +1,79 @@
+<?xml version="1.0" ?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Child Vaccination Reminder"/>
+        <attribute name="authors" value=""/>
+        <attribute name="about" value=""/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="childName" type="String" array="False" size=""/>
+            <declare name="ageDays" type="Integer" array="False" size=""/>
+            <declare name="ageWeeks" type="Integer" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="needsVisit" type="Boolean" array="False" size=""/>
+            <declare name="visitName" type="String" array="True" size="6"/>
+            <declare name="dueWeek" type="Integer" array="True" size="6"/>
+            <declare name="received" type="Integer" array="True" size="6"/>
+            <assign variable="visitName[0]" expression="&quot;Birth&quot;"/>
+            <assign variable="dueWeek[0]" expression="0"/>
+            <assign variable="visitName[1]" expression="&quot;6 weeks&quot;"/>
+            <assign variable="dueWeek[1]" expression="6"/>
+            <assign variable="visitName[2]" expression="&quot;10 weeks&quot;"/>
+            <assign variable="dueWeek[2]" expression="10"/>
+            <assign variable="visitName[3]" expression="&quot;14 weeks&quot;"/>
+            <assign variable="dueWeek[3]" expression="14"/>
+            <assign variable="visitName[4]" expression="&quot;9 months&quot;"/>
+            <assign variable="dueWeek[4]" expression="39"/>
+            <assign variable="visitName[5]" expression="&quot;15 months&quot;"/>
+            <assign variable="dueWeek[5]" expression="65"/>
+            <output expression="&quot;Enter the child's name&quot;" newline="True"/>
+            <input variable="childName"/>
+            <do expression="ageDays &lt; 0">
+                <output expression="&quot;Enter the child's age in days&quot;" newline="True"/>
+                <input variable="ageDays"/>
+            </do>
+            <assign variable="ageWeeks" expression="Int(ageDays / 7)"/>
+            <assign variable="needsVisit" expression="false"/>
+            <for variable="i" start="0" end="5" direction="inc" step="1">
+                <output expression="&quot;Was the &quot; &amp; visitName[i] &amp; &quot; visit received? (1 = yes, 0 = no)&quot;" newline="True"/>
+                <input variable="received[i]"/>
+            </for>
+            <for variable="i" start="0" end="5" direction="inc" step="1">
+                <if expression="received[i] = 1">
+                    <then>
+                        <output expression="visitName[i] &amp; &quot;: COMPLETED&quot;" newline="True"/>
+                    </then>
+                    <else>
+                        <if expression="ageWeeks &lt; dueWeek[i]">
+                            <then>
+                                <output expression="visitName[i] &amp; &quot;: UPCOMING&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <if expression="ageWeeks &lt;= dueWeek[i] + 4">
+                                    <then>
+                                        <output expression="visitName[i] &amp; &quot;: DUE&quot;" newline="True"/>
+                                        <assign variable="needsVisit" expression="true"/>
+                                    </then>
+                                    <else>
+                                        <output expression="visitName[i] &amp; &quot;: MISSED&quot;" newline="True"/>
+                                        <assign variable="needsVisit" expression="true"/>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </for>
+            <if expression="needsVisit">
+                <then>
+                    <output expression="&quot;Please take &quot; &amp; childName &amp; &quot; to the clinic&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;No vaccine is due or missed&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
